@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<!-- casa-dashboard page-version="5.4.0" api="1" -->
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Casa">
+<meta http-equiv="Cache-Control" content="no-store">
+<title>Casa</title><style>
+:root{--bg:#070b1a;--card:rgba(24,30,58,.72);--card2:rgba(16,21,44,.85);--line:rgba(150,165,255,.16);
+--text:#f5f6ff;--muted:#a7aed6;--amber:#ffb347;--amber2:#ffd08a;--green:#43d68a;--teal:#2dd4d8;
+--violet:#a78bfa;--red:#ff7a6b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;color:var(--text);padding:16px;
+font-family:-apple-system,'SF Pro Display',Helvetica,Arial,sans-serif;
+background:
+ radial-gradient(900px 520px at 88% -8%,rgba(124,93,250,.34),transparent 60%),
+ radial-gradient(820px 520px at -10% 12%,rgba(45,212,216,.20),transparent 58%),
+ radial-gradient(760px 480px at 55% 112%,rgba(255,179,71,.16),transparent 60%),
+ linear-gradient(160deg,#0a1028,var(--bg) 55%,#05070f)}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:0 2px 12px}
+.eyebrow{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+h1{margin:1px 0 0;font-size:clamp(27px,3vw,36px);font-weight:800;letter-spacing:-1px;line-height:1.05}
+.date{color:var(--muted);font-size:15px;text-transform:capitalize;margin-top:2px}
+.clock{font-size:clamp(44px,5.6vw,68px);font-weight:200;letter-spacing:-2px;line-height:.95;text-align:right}
+main{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+.card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;padding:16px;
+background:linear-gradient(155deg,var(--card),var(--card2));
+box-shadow:0 22px 50px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.07)}
+.card:before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--accent,#888)}
+.card h2{margin:0;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);font-weight:700;
+display:flex;align-items:center;gap:8px}
+.chip{width:32px;height:32px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;
+background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent);flex:none}
+.chip svg{width:18px;height:18px}
+.hum{--accent:var(--green);grid-column:span 3}
+.temp{--accent:var(--teal);grid-column:span 2}
+.deum{--accent:var(--green);grid-column:span 3}
+.lights{--accent:var(--amber);grid-column:span 8}
+.side{grid-column:span 4;display:flex;flex-direction:column;gap:12px;min-width:0}
+.placeholder{flex:1;min-height:110px;border:1px dashed var(--line);border-radius:24px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;letter-spacing:2px;text-transform:uppercase;background:rgba(255,255,255,.02)}
+.dreame{--accent:#38bdf8;display:flex;flex-direction:column;padding:14px 16px}
+.tv{--accent:var(--violet);grid-column:span 4;display:flex;flex-direction:column}
+@media (max-width:1080px) and (orientation:portrait){.hum,.temp,.deum,.tv{grid-column:span 6}.lights,.side{grid-column:span 12}.placeholder{min-height:84px}}
+@media (max-width:640px){body{padding:12px}.hum,.temp,.deum,.tv,.lights,.side{grid-column:span 12}.clock{font-size:44px}}
+.big{font-size:clamp(52px,6vw,84px);font-weight:200;line-height:1.02;letter-spacing:-2px;margin-top:6px}
+.temp .big{font-size:clamp(42px,4.6vw,66px)}
+.big small{font-size:.30em;color:var(--muted);letter-spacing:0}
+.sub{color:var(--muted);font-size:15px;margin-top:7px;line-height:1.4}
+.sub b{color:var(--text)}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:750;min-height:34px;white-space:nowrap;
+border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.04)}
+.pill.green{color:#06251a;background:var(--green);border-color:var(--green)}
+.pill.amber{color:#2a1a02;background:var(--amber);border-color:var(--amber)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:inherit;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);
+border-radius:999px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+body.kb-locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
+button:active{transform:scale(.97)}
+button.primary{background:linear-gradient(135deg,var(--amber2),var(--amber));color:#2a1a02;border-color:transparent;font-weight:800}
+button.violet{background:linear-gradient(135deg,#c4b5fd,var(--violet));color:#1d103f;border-color:transparent;font-weight:800}
+button.sel{background:var(--amber);color:#2a1a02;border-color:transparent;font-weight:800}
+#rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.room{min-width:0}
+.room-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:7px}
+.room-head h3{margin:0;font-size:20px;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:10px;align-items:stretch}
+.tile{border:1px solid var(--line);border-radius:18px;padding:12px;background:rgba(255,255,255,.035);display:flex;flex-direction:column;height:100%;min-height:184px}
+.tile .extra{min-height:34px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
+.tile.on{border-color:rgba(255,179,71,.55);background:linear-gradient(155deg,rgba(255,179,71,.16),rgba(255,255,255,.03))}
+.tile .name{font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px}
+.dot{width:11px;height:11px;border-radius:50%;background:#454d75;flex:none}
+.dot.on{background:var(--amber2);box-shadow:0 0 20px 5px rgba(255,179,71,.55)}
+.tile .meta{color:var(--muted);font-size:13px;margin:3px 0 0}
+.switch{width:68px;height:42px;border-radius:999px;padding:4px;display:inline-flex;align-items:center;
+background:rgba(255,255,255,.10);border:1px solid var(--line);min-height:42px}
+.switch .knob{width:32px;height:32px;border-radius:50%;background:#c9cdea;transition:transform .18s,background .18s}
+.switch.on{background:linear-gradient(135deg,var(--amber2),var(--amber));border-color:transparent}
+.switch.on .knob{transform:translateX(26px);background:#fff7e8}
+.tile .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.tile .controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:7px}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:82px;height:42px;background:transparent;touch-action:none;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--amber) var(--fill,100%),rgba(255,255,255,.14) var(--fill,100%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-12px;border-radius:50%;background:#fff7e8;border:2px solid var(--amber);box-shadow:0 2px 10px rgba(0,0,0,.45)}
+input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:rgba(255,255,255,.14)}
+input[type=range]::-moz-range-progress{height:10px;border-radius:5px;background:var(--amber)}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff7e8;border:2px solid var(--amber)}
+.dimval{min-width:52px;text-align:right;font-size:16px;font-weight:750;color:var(--amber2);font-variant-numeric:tabular-nums}
+.conn{display:inline-block;margin-top:6px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:650;border:1px solid var(--line);color:var(--muted)}
+.conn.ok{color:var(--green);border-color:rgba(67,214,138,.5)}
+.conn.err{color:var(--red);border-color:rgba(255,122,107,.55)}
+input[type=color]{width:37px;height:36px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.06);padding:4px;cursor:pointer}
+.swatch{width:27px;height:27px;min-height:27px;border-radius:50%;padding:0;border:2px solid rgba(255,255,255,.25)}
+.tempbtn{display:flex;gap:5px;width:100%}
+.tempbtn button{flex:1;padding:5px 2px;min-height:34px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.tempbtn button.sel{background:linear-gradient(135deg,var(--amber2),var(--amber));color:#2a1a02;border-color:transparent;font-weight:800}
+.offline{opacity:.45}
+.tv-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:8px}
+.tv .model{font-size:25px;font-weight:750;letter-spacing:-.5px;line-height:1.1;white-space:nowrap}
+.tv .spacer{flex:1;min-height:6px}
+#tv-on{flex:1;font-size:15px;min-height:44px}
+#tv-off{flex:1;font-size:15px;min-height:44px}
+.tv .volrow{display:flex;gap:8px;align-items:center;margin-top:8px}
+.tv .volbtn{width:50px;height:42px;min-height:42px;font-size:24px;padding:0;flex:none}
+.tv .vollevel{flex:1;text-align:center;font-size:25px;font-weight:250;line-height:1}
+.tv .vollevel small{font-size:11px;color:var(--muted);display:block;letter-spacing:2px;text-transform:uppercase}
+#tv-sheet .inputs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#tv-sheet .inputs button{flex:1;min-width:92px;padding:9px 8px;min-height:46px}
+#tv-sheet .inputs button.sel{background:linear-gradient(135deg,#c4b5fd,var(--violet));color:#1d103f;border-color:transparent;font-weight:800}
+#tv-status{font-size:15px;font-weight:650;text-align:right;color:var(--muted)}
+#tv-msg{min-height:0;margin-top:4px;color:var(--violet);font-size:14px;font-weight:650}
+#tv-sheet .apps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}
+#tv-sheet .app{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 5px 10px;border-radius:18px;font-size:14px;font-weight:700;line-height:1.15;text-align:center}
+#tv-sheet .app .badge{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;background:var(--appc,#555);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+#tv-sheet .app small{color:var(--muted);font-size:11px;font-weight:600}
+#tv-sheet .app.cur{border-color:var(--violet);background:rgba(167,139,250,.18)}
+#tv-sheet .app[disabled]{opacity:.42;cursor:default}
+#tv-sheet .apps-title{margin-top:16px;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+.tv-actions{display:flex;gap:8px;margin-top:8px}
+.dreame .model{font-size:21px;font-weight:750;letter-spacing:-.5px;line-height:1.1;margin-top:6px}
+.dreame-actions{display:flex;gap:8px;margin-top:9px}
+.dreame-actions button{flex:1;min-height:38px;font-size:15px;padding:7px 6px}
+.dreame-actions.small{margin-top:7px}.dreame-actions.small button{min-height:34px;font-size:13.5px}
+button.sky{background:linear-gradient(135deg,#7dd3fc,#38bdf8);color:#082f49;border-color:transparent;font-weight:800}
+.suction{display:flex;gap:6px;margin-top:8px;align-items:center;flex-wrap:nowrap}
+.suction span{color:var(--muted);font-size:13px;font-weight:700}
+.suction button{flex:1;padding:6px 3px;min-height:36px;font-size:12.5px;white-space:nowrap}
+.suction button.sel{background:#38bdf8;color:#082f49;border-color:transparent;font-weight:800}
+#dreame-msg{min-height:0;margin-top:4px;color:#7dd3fc;font-size:14px;font-weight:650}
+#tv-keyboard,#tv-more{flex:1;min-height:44px;font-size:15px}
+#tv-overlay,#dreame-overlay{display:none;position:fixed;inset:0;z-index:49;background:rgba(3,5,14,.58);overscroll-behavior:contain;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#tv-overlay.open,#dreame-overlay.open{display:block}
+#tv-sheet,#dreame-sheet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(680px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:26px;padding:20px;background:linear-gradient(165deg,#1c2450,#101736 60%,#0b1029);box-shadow:0 28px 70px rgba(0,0,0,.6)}
+#tv-sheet h2,#dreame-sheet h2{margin:0;font-size:24px;font-weight:800}
+#dreame-sheet .set-title{margin:16px 0 8px;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+#dreame-sheet .set-row{display:flex;gap:8px;flex-wrap:wrap}
+#dreame-sheet .set-row button{flex:1;min-width:120px;min-height:44px;font-size:14.5px}
+#dreame-sheet .set-row button.sel{background:#38bdf8;color:#082f49;border-color:transparent;font-weight:800}
+#dreame-consumables{margin-top:14px;color:var(--muted);font-size:14.5px;line-height:1.55}
+#dreame-set-msg{min-height:22px;margin-top:10px;color:#7dd3fc;font-size:14.5px;font-weight:650}
+#tv-sheet .sheet-head,#dreame-sheet .sheet-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#kb-overlay{display:none;position:fixed;inset:0;z-index:50;background:rgba(3,5,14,.55);touch-action:none;overscroll-behavior:contain;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#kb-overlay.open{display:block}
+#kb-sheet{position:absolute;left:0;right:0;bottom:0;height:min(54vh,560px);max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;will-change:transform;border-radius:32px 32px 0 0;border-top:1px solid var(--line);padding:22px 26px calc(22px + env(safe-area-inset-bottom));background:linear-gradient(165deg,#1c2450,#101736 60%,#0b1029);box-shadow:0 -24px 60px rgba(0,0,0,.55)}
+#kb-grab{padding:14px 0 10px;margin:-8px 0 2px;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#kb-sheet .grab{width:64px;height:6px;border-radius:3px;background:rgba(255,255,255,.28);margin:0 auto}
+#kb-sheet button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#kb-sheet h2{margin:0;font-size:26px;font-weight:800}
+#kb-sheet .hint{color:var(--muted);font-size:16px;margin:6px 0 16px;line-height:1.45}
+#kb-text{width:100%;font-size:24px;padding:18px 20px;border-radius:18px}
+#kb-sheet .kb-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+#kb-sheet .kb-actions button{flex:1;min-width:150px;min-height:60px;font-size:18px}
+#kb-msg{min-height:28px;margin-top:12px;color:var(--violet);font-size:17px;font-weight:650}
+#kb-sheet .kb-pad{display:grid;grid-template-columns:repeat(3,92px);gap:10px;justify-content:center;margin:8px auto 4px}
+#kb-sheet .kb-pad button{height:64px;font-size:26px;padding:0}
+#kb-sheet .kb-nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#kb-sheet .kb-nav button{min-width:150px;min-height:58px;font-size:18px}
+.deum-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.deum-actions button{flex:1;min-width:76px;min-height:38px;padding:6px 8px;font-size:13.5px}.deum-actions button.pause{background:linear-gradient(135deg,#ffd08a,#ffb347);color:#2a1a02;border-color:transparent;font-weight:800}#deum-msg{min-height:0;margin-top:4px;color:var(--amber2);font-size:13.5px;font-weight:650}.date-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:3px}
+.date-row .date,.date-row .conn{margin-top:0}
+.lights-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.lights-head details{margin:0}
+.room-head button{min-height:36px;padding:6px 12px;font-size:14px}
+@media (orientation:landscape) and (max-height:840px){body{padding:12px}header{margin-bottom:9px}h1{font-size:30px}.clock{font-size:56px}.card{padding:13px}.big{font-size:70px}.temp .big{font-size:56px}.tile{min-height:178px}footer{margin-top:5px}}
+footer a{color:var(--amber2)}footer{color:var(--muted);font-size:12px;margin:8px 2px 0;line-height:1.35}
+details{margin-top:6px}summary{color:var(--muted);font-size:13px;padding:4px 0;cursor:pointer}
+input[type=text]{font:inherit;background:rgba(0,0,0,.35);color:var(--text);border:1px solid var(--line);
+border-radius:12px;padding:12px 14px;font-size:16px}
+.found{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+</style></head><body>
+<header><div><div class="eyebrow">Dashboard casa</div><h1>La nostra casa</h1>
+<div class="date-row"><div class="date" id="date"></div><div class="conn" id="conn">Connessione al OnePlus...</div></div></div>
+<div class="clock" id="clock">--:--</div></header>
+<main>
+<section class="card hum"><h2><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c3.5 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.5-6.8 6-11z"/></svg></span>Umidita'</h2>
+<div class="big"><span id="hum">--</span><small>%</small></div>
+<div class="sub" id="clima-sub">In attesa del sensore...</div></section>
+
+<section class="card temp"><h2><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 4a2 2 0 1 1 4 0v9.3a4.5 4.5 0 1 1-4 0z"/><circle cx="12" cy="18" r="1.6" fill="currentColor"/></svg></span>Temperatura</h2>
+<div class="big"><span id="temp-big">--</span><small>°C</small></div>
+<div class="sub" id="temp-sub"></div></section>
+
+<section class="card deum"><h2><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 9c0-3 1-5 4-6 1 3-1 6-4 6zm3 3c3 0 5 1 6 4-3 1-6-1-6-4zm-3 3c0 3-1 5-4 6-1-3 1-6 4-6zm-3-3c-3 0-5-1-6-4 3-1 6 1 6 4z"/></svg></span>Deumidificatore</h2>
+<div class="sub" id="deum-sub" style="font-size:19px;color:var(--text);font-weight:700"></div>
+<div class="row" style="margin-top:10px" id="clima-pills"></div>
+<div class="sub" id="deum-note"></div><div class="deum-actions" id="deum-actions"><button data-deum="60">Pausa 1h</button><button data-deum="120">Pausa 2h</button><button data-deum="0">Fino a riattivazione</button><button class="pause" id="deum-resume" data-deum-resume="1" style="display:none">Riprendi automazione</button></div><div id="deum-msg"></div></section>
+
+<section class="card tv"><h2><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6"/></svg></span>TV Salotto</h2>
+<div class="tv-head"><div class="model">LG 55"</div><div id="tv-status">Stato TV...</div></div>
+<div class="spacer"></div>
+<div class="row"><button class="violet" id="tv-on">Accendi TV</button><button id="tv-off" data-tv="tv_off">Spegni</button></div>
+<div class="volrow"><button class="volbtn" data-tv="tv_vol_down" aria-label="Volume giu">−</button><div class="vollevel"><span id="tv-vol">--</span><small>Volume</small></div><button class="volbtn" data-tv="tv_vol_up" aria-label="Volume su">+</button><button id="tv-mute" data-tv="tv_mute">Muto</button></div>
+<div class="tv-actions"><button class="violet" id="tv-keyboard">Tastiera</button><button id="tv-more">Ingressi e app</button></div>
+<div id="tv-msg"></div>
+</section>
+<div class="side"><section class="card dreame"><h2><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span>Dreame</h2>
+<div class="model" id="dreame-name">Robot aspirapolvere</div>
+<div class="sub" id="dreame-status">Stato Dreame...</div>
+<div class="dreame-actions"><button class="sky" data-dreame="dreame_start">Avvia</button><button data-dreame="dreame_pause">Pausa</button><button data-dreame="dreame_dock">Base</button></div>
+<div class="dreame-actions small"><button data-dreame="dreame_stop">Stop</button><button data-dreame="dreame_locate">Trova robot</button><button id="dreame-more">Impostazioni</button></div>
+<div class="suction" id="dreame-suction"><span>Potenza</span><button data-suction="0">Silenz.</button><button data-suction="1">Standard</button><button data-suction="2">Forte</button><button data-suction="3">Turbo</button></div>
+<div id="dreame-msg"></div>
+</section><div class="placeholder" aria-hidden="true">Spazio libero</div></div>
+<section class="card lights"><div class="lights-head"><h2><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/></svg></span>Luci</h2>
+<details><summary>Aggiungi luce WiZ</summary>
+<div class="row" style="margin:10px 0"><button id="discover">Cerca luci</button>
+<span class="sub" id="discover-msg"></span></div><div id="found"></div></details></div>
+<div id="rooms"></div>
+</section>
+
+</main>
+<div id="tv-overlay"><div id="tv-sheet" role="dialog" aria-label="Ingressi e app TV">
+<div class="sheet-head"><h2>TV Salotto</h2><button id="tv-close">Chiudi</button></div>
+<div class="sub">55UQ70006LB · controllo webOS locale</div>
+<div class="inputs" id="tv-inputs"><button data-tv="tv_input" data-input="HDMI_1">HDMI 1</button><button data-tv="tv_input" data-input="HDMI_2">HDMI 2</button><button data-tv="tv_input" data-input="HDMI_3">HDMI 3</button><button data-tv="tv_input" data-input="LIVETV">Live TV</button></div>
+<div class="apps-title">App</div><div class="apps" id="tv-apps"><button class="app" data-tvapp="player" data-label="Player" disabled style="--appc:#f5c518"><span class="badge">P</span>Player<small>in attesa elenco TV</small></button><button class="app" data-tvapp="crunchyroll" data-label="Crunchyroll" disabled style="--appc:#f47521"><span class="badge">C</span>Crunchyroll<small>in attesa elenco TV</small></button><button class="app" data-tvapp="rossa" data-label="App rossa" disabled style="--appc:#e50914"><span class="badge">A</span>App rossa<small>in attesa elenco TV</small></button><button class="app" data-tvapp="prime" data-label="Prime Video" disabled style="--appc:#00a8e1"><span class="badge">P</span>Prime Video<small>in attesa elenco TV</small></button><button class="app" data-tvapp="luna" data-label="Luna" disabled style="--appc:#7c5cfc"><span class="badge">L</span>Luna<small>in attesa elenco TV</small></button><button class="app" data-tvapp="spotify" data-label="Spotify" disabled style="--appc:#1db954"><span class="badge">S</span>Spotify<small>in attesa elenco TV</small></button></div>
+<div class="sub" id="tv-hint"></div>
+</div></div>
+<div id="dreame-overlay"><div id="dreame-sheet" role="dialog" aria-label="Impostazioni Dreame">
+<div class="sheet-head"><h2>Dreame</h2><button id="dreame-close">Chiudi</button></div>
+<div class="sub" id="dreame-set-status">Impostazioni robot</div>
+<div class="set-title">Modalita di pulizia</div><div class="set-row"><button data-dreame-set="dreame_mode|0">Aspira e lava</button><button data-dreame-set="dreame_mode|1">Solo lavaggio</button><button data-dreame-set="dreame_mode|2">Solo aspirazione</button><button data-dreame-set="dreame_mode|3">Lava dopo</button></div>
+<div class="set-title">Acqua lavaggio</div><div class="set-row"><button data-dreame-set="dreame_water|1">Bassa</button><button data-dreame-set="dreame_water|2">Media</button><button data-dreame-set="dreame_water|3">Alta</button></div>
+<div class="set-title">Blocco bambini</div><div class="set-row"><button data-dreame-set="dreame_child_lock|0">Spento</button><button data-dreame-set="dreame_child_lock|1">Attivo</button></div>
+<div id="dreame-consumables"></div><div id="dreame-set-msg"></div>
+</div></div>
+<div id="kb-overlay"><div id="kb-sheet" role="dialog" aria-label="Tastiera TV">
+<div id="kb-grab"><div class="grab"></div></div><h2>Tastiera TV</h2>
+<div class="hint">Scrivi qui e premi Invia testo: su YouTube si aprono i risultati; nei campi di sistema il testo viene inserito.</div>
+<input type="text" id="kb-text" maxlength="200" placeholder="Cerca sulla TV..." autocomplete="off" autocorrect="off" enterkeyhint="send">
+<div class="kb-actions"><button class="violet" data-kb-send="1">Invia testo</button><button data-kb-key="delete">Cancella carattere</button><button data-kb-key="enter">Invio/OK</button><button data-kb-close="1">Chiudi</button></div>
+<div id="kb-msg"></div>
+<div class="kb-pad"><span></span><button data-kb-key="up" aria-label="Freccia su">↑</button><span></span><button data-kb-key="left" aria-label="Freccia sinistra">←</button><button data-kb-key="enter" aria-label="OK">OK</button><button data-kb-key="right" aria-label="Freccia destra">→</button><span></span><button data-kb-key="down" aria-label="Freccia giu">↓</button><span></span></div>
+<div class="kb-nav"><button data-kb-key="back">Indietro</button><button data-kb-key="home">Home</button></div>
+</div></div>
+<footer><span id="status"></span> · <a id="admin-link" href="#">Aggiorna dashboard</a></footer>
+<script>
+var PAGE_VERSION='5.4.0';
+var API_VERSION=1;
+var BACKEND_VERSION='__BACKEND_VERSION__';
+var embeddedToken='__DASHBOARD_TOKEN__';
+var token='';try{token=new URLSearchParams(location.search).get('t')||''}catch(e){}
+if(!token&&embeddedToken.indexOf('__')!==0)token=embeddedToken;
+if(!token){try{token=localStorage.getItem('casaToken')||''}catch(e){}}
+if(token){try{localStorage.setItem('casaToken',token)}catch(e){}}
+var adminLink=document.getElementById('admin-link');if(adminLink)adminLink.href='/admin?t='+encodeURIComponent(token);
+function setConn(msg,ok){var el=document.getElementById('conn');if(!el)return;el.textContent=msg;el.className='conn '+(ok?'ok':'err')}
+function api(path,body,timeoutMs){
+var url=path+'?t='+encodeURIComponent(token)+'&_='+Date.now();
+function parse(status,text){var d=null;try{d=JSON.parse(text)}catch(e){}
+if(status<200||status>=300)throw new Error('HTTP '+status+(d&&d.error?': '+d.error:''));
+if(!d)throw new Error('risposta non JSON dal OnePlus');return d}
+if(window.fetch){var ctl=('AbortController' in window)?new AbortController():null;
+var timer=ctl?setTimeout(function(){ctl.abort()},timeoutMs||9000):null;
+var opts=body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{};
+opts.cache='no-store';if(ctl)opts.signal=ctl.signal;
+return fetch(url,opts).then(function(r){return r.text().then(function(t){if(timer)clearTimeout(timer);return parse(r.status,t)})})
+.catch(function(e){if(timer)clearTimeout(timer);if(e&&e.name==='AbortError')throw new Error('timeout OnePlus');throw e})}
+return new Promise(function(resolve,reject){var x=new XMLHttpRequest();
+x.open(body?'POST':'GET',url,true);x.timeout=timeoutMs||9000;
+if(body)x.setRequestHeader('Content-Type','application/json');
+x.onload=function(){try{resolve(parse(x.status,x.responseText))}catch(e){reject(e)}};
+x.onerror=function(){reject(new Error('rete non raggiungibile'))};
+x.ontimeout=function(){reject(new Error('timeout OnePlus'))};
+x.send(body?JSON.stringify(body):null)})}
+function cmd(target,action,value){var b={target:target,action:action};
+if(value!==undefined)b.value=value;
+api('/api/cmd',b).then(function(){setTimeout(poll,350)}).catch(function(){})}
+function cmdColor(id,r,g,b){if(!lightIsOn(id))return;api('/api/cmd',{target:id,action:'color',r:r,g:g,b:b}).then(function(){setTimeout(poll,350)}).catch(function(e){setConn('Errore colore: '+e.message,false)})}
+var dimLocal={};var dimTimers={};var dimDragging=null;var tempLocal={};var lightOn={};
+function lightIsOn(id){return lightOn[id]===true}
+function dimValue(l){var d=dimLocal[l.id];if(d&&Date.now()<d.until)return d.value;if(d)delete dimLocal[l.id];return l.dimming>0?l.dimming:80}
+function sendDimming(id,value){if(!lightIsOn(id))return;dimLocal[id]={value:value,until:Date.now()+6000};api('/api/cmd',{target:id,action:'dimming',value:value}).then(function(r){if(r.ok){if(dimLocal[id])dimLocal[id].until=Date.now()+4000;setTimeout(poll,1200)}else{delete dimLocal[id];setConn('Luminosita non applicata',false);poll()}}).catch(function(){delete dimLocal[id];setConn('Errore luminosita: OnePlus non raggiungibile',false)})}
+function queueDimming(id,value,immediate){if(!lightIsOn(id))return;value=Math.max(10,Math.min(100,value));dimLocal[id]={value:value,until:Date.now()+6000};if(dimTimers[id])clearTimeout(dimTimers[id]);if(immediate)sendDimming(id,value);else dimTimers[id]=setTimeout(function(){sendDimming(id,value)},350)}
+var kbOpen=false;var kbScrollY=0;var tvOpen=false;var dreameOpen=false;
+function openTvMore(){if(tvOpen)return;tvOpen=true;kbLockScroll();document.getElementById('tv-overlay').classList.add('open')}
+function closeTvMore(){if(!tvOpen)return;tvOpen=false;document.getElementById('tv-overlay').classList.remove('open');kbUnlockScroll()}
+function openDreameMore(){if(dreameOpen)return;dreameOpen=true;kbLockScroll();document.getElementById('dreame-overlay').classList.add('open')}
+function closeDreameMore(){if(!dreameOpen)return;dreameOpen=false;document.getElementById('dreame-overlay').classList.remove('open');kbUnlockScroll()}
+function kbMsg(t){var m=document.getElementById('kb-msg');if(m)m.textContent=t}
+function kbLockScroll(){kbScrollY=window.scrollY||window.pageYOffset||0;document.body.style.top=(-kbScrollY)+'px';document.body.classList.add('kb-locked')}
+function kbUnlockScroll(){document.body.classList.remove('kb-locked');document.body.style.top='';if(window.scrollTo)window.scrollTo(0,kbScrollY)}
+function openKeyboard(){if(kbOpen)return;kbOpen=true;kbLockScroll();document.getElementById('kb-overlay').classList.add('open');kbViewport();var inp=document.getElementById('kb-text');if(inp&&inp.focus)inp.focus()}
+function closeKeyboard(){if(!kbOpen)return;kbOpen=false;var sheet=document.getElementById('kb-sheet');if(sheet)sheet.style.transform='';document.getElementById('kb-overlay').classList.remove('open');kbUnlockScroll();var inp=document.getElementById('kb-text');if(inp&&inp.blur)inp.blur()}
+var kbDragY=null;
+function kbTouchY(e){var t=e.touches&&e.touches[0];if(t)return t.clientY;var c=e.changedTouches&&e.changedTouches[0];return c?c.clientY:e.clientY}
+function kbDragStart(e){if(!kbOpen)return;if(e.target.id!=='kb-grab'&&!(e.target.closest&&e.target.closest('#kb-grab')))return;kbDragY=kbTouchY(e);if(e.preventDefault)e.preventDefault()}
+function kbDragMove(e){if(kbDragY===null||!kbOpen)return;var dy=Math.max(0,kbTouchY(e)-kbDragY);var sheet=document.getElementById('kb-sheet');if(sheet)sheet.style.transform='translateY('+dy+'px)';if(e.preventDefault)e.preventDefault()}
+function kbDragEnd(e){if(kbDragY===null)return;var dy=Math.max(0,kbTouchY(e)-kbDragY);kbDragY=null;var sheet=document.getElementById('kb-sheet');if(sheet)sheet.style.transform='';if(dy>90)closeKeyboard()}
+document.addEventListener('touchstart',kbDragStart,{passive:false});
+document.addEventListener('touchmove',kbDragMove,{passive:false});
+document.addEventListener('touchend',kbDragEnd,{passive:false});
+document.addEventListener('touchcancel',kbDragEnd,{passive:false});
+var kbChain=null;
+function kbPost(body,onOk){var run=function(){return api('/api/cmd',body).then(function(r){kbMsg(r.message||(r.ok?'Fatto':'Comando fallito'));if(r.ok&&onOk)onOk()}).catch(function(){kbMsg('OnePlus non raggiungibile')})};kbChain=kbChain?kbChain.then(run,run):run()}
+function kbSendText(){var inp=document.getElementById('kb-text');var text=inp?inp.value:'';if(!text||!text.replace(/\s/g,'')){kbMsg('Scrivi prima il testo da cercare');return}
+kbMsg('Invio testo alla TV...');kbPost({target:'tv',action:'tv_text',text:text},function(){if(inp&&inp.value===text)inp.value=''})}
+function kbKey(key){kbMsg('Invio tasto alla TV...');kbPost({target:'tv',action:'tv_key',key:key},null)}
+function kbViewport(){var vv=window.visualViewport;if(!vv)return;var sheet=document.getElementById('kb-sheet');if(!sheet)return;var kb=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);sheet.style.bottom=kb+'px';sheet.style.maxHeight=Math.round(vv.height*0.96)+'px'}
+if(window.visualViewport&&window.visualViewport.addEventListener){window.visualViewport.addEventListener('resize',kbViewport);window.visualViewport.addEventListener('scroll',kbViewport)}
+document.addEventListener('contextmenu',function(e){if(kbOpen&&e.target.closest&&e.target.closest('#kb-sheet button'))e.preventDefault()});
+document.addEventListener('selectstart',function(e){if(kbOpen&&e.target.closest&&e.target.closest('#kb-sheet button'))e.preventDefault()});
+document.addEventListener('mousedown',function(e){if(e.target.closest('[data-kb-key]')||e.target.closest('[data-kb-send]'))e.preventDefault()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dreameOpen){closeDreameMore();return}if(e.key==='Escape'&&tvOpen){closeTvMore();return}if(!kbOpen)return;if(e.key==='Escape'){closeKeyboard();return}if(e.key==='Enter'&&e.target.id==='kb-text'){e.preventDefault();var v=e.target.value;if(v&&v.replace(/\s/g,''))kbSendText();else kbKey('enter')}});
+document.addEventListener('click',function(e){
+if(e.target.id==='tv-more'){openTvMore();return}
+if(e.target.id==='dreame-more'){openDreameMore();return}
+if(e.target.id==='dreame-overlay'||e.target.id==='dreame-close'){closeDreameMore();return}
+if(e.target.id==='tv-overlay'||e.target.id==='tv-close'){closeTvMore();return}
+if(e.target.id==='tv-keyboard'){openKeyboard();return}
+if(e.target.id==='kb-overlay'){closeKeyboard();return}
+if(e.target.closest('[data-kb-close]')){closeKeyboard();return}
+if(e.target.closest('[data-kb-send]')){kbSendText();return}
+var kbk=e.target.closest('[data-kb-key]');if(kbk){kbKey(kbk.dataset.kbKey);return}
+var dub=e.target.closest('[data-deum]');if(dub){var dm3=document.getElementById('deum-msg');dm3.textContent='Spengo il deumidificatore...';api('/api/cmd',{target:'deumidificatore',action:'deum_pause',value:parseInt(dub.dataset.deum)},15000).then(function(r){dm3.textContent=r.message||(r.ok?'In pausa':'Pausa fallita');setTimeout(poll,500)}).catch(function(){dm3.textContent='OnePlus non raggiungibile'});return}
+if(e.target.closest('[data-deum-resume]')){var dm4=document.getElementById('deum-msg');dm4.textContent='Riprendo automazione...';api('/api/cmd',{target:'deumidificatore',action:'deum_resume'},15000).then(function(r){dm4.textContent=r.message||(r.ok?'Automazione ripresa':'Ripresa fallita');setTimeout(poll,500)}).catch(function(){dm4.textContent='OnePlus non raggiungibile'});return}
+if(e.target.id==='tv-on'){var m=document.getElementById('tv-msg');
+m.textContent='Invio comando alla TV...';
+api('/api/cmd',{target:'tv',action:'tv_on'}).then(function(r){
+m.textContent=r.message||(r.ok?'Comando inviato':'Invio fallito')})
+.catch(function(){m.textContent='OnePlus non raggiungibile'});return}
+var ab=e.target.closest('[data-tvapp]');if(ab&&!ab.disabled){var ma=document.getElementById('tv-msg');
+ma.textContent='Apro '+ab.dataset.label+' sulla TV...';
+api('/api/cmd',{target:'tv',action:'tv_app',app:ab.dataset.tvapp}).then(function(r){
+ma.textContent=r.message||(r.ok?'App avviata':'Avvio fallito');setTimeout(poll,900)})
+.catch(function(){ma.textContent='OnePlus non raggiungibile'});return}
+var tvb=e.target.closest('[data-tv]');if(tvb){var m2=document.getElementById('tv-msg');
+m2.textContent='Invio comando alla TV...';
+var body={target:'tv',action:tvb.dataset.tv};
+if(tvb.dataset.input)body.input=tvb.dataset.input;
+api('/api/cmd',body).then(function(r){
+m2.textContent=r.message||(r.ok?'Fatto':'Comando fallito');setTimeout(poll,600)})
+.catch(function(){m2.textContent='OnePlus non raggiungibile'});return}
+var drb=e.target.closest('[data-dreame]');if(drb){var dm=document.getElementById('dreame-msg');dm.textContent='Invio comando al Dreame...';api('/api/cmd',{target:'dreame',action:drb.dataset.dreame},15000).then(function(r){dm.textContent=r.message||(r.ok?'Fatto':'Comando fallito');setTimeout(poll,1500)}).catch(function(){dm.textContent='OnePlus non raggiungibile'});return}
+var dsb=e.target.closest('[data-suction]');if(dsb){var dm2=document.getElementById('dreame-msg');dm2.textContent='Imposto potenza...';api('/api/cmd',{target:'dreame',action:'dreame_suction',value:parseInt(dsb.dataset.suction)},15000).then(function(r){dm2.textContent=r.message||(r.ok?'Fatto':'Comando fallito');setTimeout(poll,1500)}).catch(function(){dm2.textContent='OnePlus non raggiungibile'});return}
+var dset=e.target.closest('[data-dreame-set]');if(dset){var dp=dset.dataset.dreameSet.split('|');var dm5=document.getElementById('dreame-set-msg');dm5.textContent='Invio impostazione al Dreame...';api('/api/cmd',{target:'dreame',action:dp[0],value:parseInt(dp[1])},15000).then(function(r){dm5.textContent=r.message||(r.ok?'Fatto':'Comando fallito');setTimeout(poll,1500)}).catch(function(){dm5.textContent='OnePlus non raggiungibile'});return}
+var sw=e.target.closest('[data-color]');if(sw){var cp=sw.dataset.color.split('|');cmdColor(cp[0],parseInt(cp[1]),parseInt(cp[2]),parseInt(cp[3]));return}
+var b=e.target.closest('[data-cmd]');if(b){var p=b.dataset.cmd.split('|');
+if(p[1]==='temp'&&!lightIsOn(p[0]))return;
+if(p[1]==='temp'){tempLocal[p[0]]={value:parseInt(p[2]),until:Date.now()+6000};document.querySelectorAll('[data-tempbtn="'+p[0]+'"]').forEach(function(x){x.classList.toggle('sel',parseInt(x.dataset.tempval)===parseInt(p[2]))})}
+cmd(p[0],p[1],p[2]?parseInt(p[2]):undefined);return}
+var a=e.target.closest('[data-add]');if(a){var ip=a.dataset.add;
+var name=document.getElementById('n-'+ip).value;
+var room=document.getElementById('r-'+ip).value;
+api('/api/cmd',{action:'add',ip:ip,mac:a.dataset.mac,name:name,room:room})
+.then(function(){document.getElementById('discover-msg').textContent='Luce aggiunta.';poll()});return}
+if(e.target.id==='discover'){
+document.getElementById('discover-msg').textContent='Scansione in corso...';
+api('/api/cmd',{action:'discover'}).then(renderFound)
+.catch(function(){document.getElementById('discover-msg').textContent='Scansione fallita.'})}});
+function dimPaint(el){var v=parseInt(el.value);el.style.setProperty('--fill',v+'%');var badge=document.querySelector('[data-dimval="'+el.dataset.dim+'"]');if(badge)badge.textContent=v+'%'}
+document.addEventListener('pointerdown',function(e){if(e.target.matches&&e.target.matches('input[type=range][data-dim]')&&lightIsOn(e.target.dataset.dim))dimDragging=e.target.dataset.dim});
+document.addEventListener('pointerup',function(e){if(dimDragging){var el=document.querySelector('input[type=range][data-dim="'+dimDragging+'"]');dimDragging=null;if(el&&el.blur)el.blur()}});
+document.addEventListener('pointercancel',function(){dimDragging=null});
+document.addEventListener('input',function(e){if(e.target.matches('input[type=range][data-dim]')&&lightIsOn(e.target.dataset.dim)){dimDragging=e.target.dataset.dim;dimPaint(e.target);queueDimming(e.target.dataset.dim,parseInt(e.target.value),false)}});
+document.addEventListener('change',function(e){
+if(e.target.matches('input[type=range][data-dim]')){dimPaint(e.target);dimDragging=null;queueDimming(e.target.dataset.dim,parseInt(e.target.value),true);if(e.target.blur)e.target.blur()}
+if(e.target.matches('input[type=color][data-rgb]')){var hx=e.target.value;cmdColor(e.target.dataset.rgb,parseInt(hx.substr(1,2),16),parseInt(hx.substr(3,2),16),parseInt(hx.substr(5,2),16))}});
+function renderFound(d){var el=document.getElementById('found');
+document.getElementById('discover-msg').textContent=
+d.found.length?d.found.length+' luci trovate.':'Nessuna luce trovata: accendila da interruttore e riprova.';
+el.innerHTML=d.found.map(function(f){
+if(f.known)return '<div class="found"><span>'+f.ip+'</span>'
++'<span class="pill">gia configurata</span></div>';
+return '<div class="found"><span>'+f.ip+'</span>'
++'<input type="text" id="n-'+f.ip+'" placeholder="Nome (es. Lampada)">'
++'<input type="text" id="r-'+f.ip+'" placeholder="Stanza" value="Salotto">'
++'<button data-add="'+f.ip+'" data-mac="'+f.mac+'">Aggiungi</button></div>'}).join('')}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){
+return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function lightHtml(l){
+var meta=!l.online?'Offline':(l.state?'Accesa':'Spenta')
++(l.online&&l.dimming>0?' · '+l.dimming+'%':'')
++(l.online&&l.tempK>0?' · '+l.tempK+'K':'');
+var dim=dimValue(l);
+function hex2(v){return ('0'+Math.max(0,Math.min(255,v||0)).toString(16)).slice(-2)}
+var curHex='#'+hex2(l.r)+hex2(l.g)+hex2(l.b);
+var presets=[['Rosso',255,40,30],['Arancio',255,130,20],['Verde',40,220,90],['Blu',40,90,255],['Viola',150,70,255],['Rosa',255,80,170]];
+var dis=(l.online&&l.state)?'':' disabled';
+var rgbHtml=l.rgb?('<div class="extra"><input type="color" value="'+curHex+'" data-rgb="'+esc(l.id)+'"'+dis+' aria-label="Colore striscia LED">'+presets.map(function(pr){return '<button class="swatch"' + dis + ' aria-label="'+pr[0]+'" data-color="'+esc(l.id)+'|'+pr[1]+'|'+pr[2]+'|'+pr[3]+'" style="background:rgb('+pr[1]+','+pr[2]+','+pr[3]+')"></button>'}).join('')+'</div>'):'<div class="extra" aria-hidden="true"></div>';
+var tl=tempLocal[l.id];var curK=(tl&&Date.now()<tl.until)?tl.value:l.tempK;
+var kPresets=[2200,2700,3200,4000,5000,6500];
+var kHtml='<div class="controls"><span class="tempbtn">'+kPresets.map(function(k){return '<button data-tempbtn="'+esc(l.id)+'" data-tempval="'+k+'"'+dis+' class="'+(curK===k?'sel':'')+'" data-cmd="'+esc(l.id)+'|temp|'+k+'" aria-label="Bianco '+k+' Kelvin">'+k+'</button>'}).join('')+'</span></div>';
+return '<div class="tile'+(l.state?' on':' off')+(l.online?'':' offline')+'">'
++'<div class="top"><div><div class="name"><span class="dot'+(l.state?' on':'')+'"></span>'
++esc(l.name)+'</div><div class="meta">'+meta+'</div></div>'
++'<button class="switch'+(l.state?' on':'')+'" aria-label="Accendi o spegni '+esc(l.name)+'" data-cmd="'+esc(l.id)+'|toggle"><span class="knob"></span></button></div>'
++'<div class="controls"><input type="range" min="10" max="100" step="1" value="'+dim+'" style="--fill:'+dim+'%" data-dim="'+esc(l.id)+'"'+dis+' aria-label="Luminosita '+esc(l.name)+'">'+'<span class="dimval" data-dimval="'+esc(l.id)+'">'+dim+'%</span></div>'
++kHtml+rgbHtml+'</div>'}
+function fmt1(v){return v.toFixed(1).replace('.',',')}
+function renderClimate(d){
+if(d.tempC!==null&&d.tempC!==undefined)document.getElementById('temp-big').textContent=fmt1(d.tempC);
+if(d.humidity!==null&&d.humidity!==undefined){
+document.getElementById('hum').textContent=Math.round(d.humidity)}
+document.getElementById('clima-sub').innerHTML=
+(d.avgHumidity!==null&&d.avgHumidity!==undefined?'Media 5 minuti <b>'+fmt1(d.avgHumidity)+'%</b><br>':'')
++'Soglie: accende a <b>'+d.humOn+'%</b>, spegne a <b>'+d.humOff+'%</b>';
+document.getElementById('temp-sub').innerHTML=
+(d.battery>=0?'Batteria sensore <b>'+d.battery+'%</b><br>':'')
++'Segnale sensore '+d.rssi+' dBm';
+var plug=d.plugState==='ON'?'Acceso'
+:d.plugState==='OFF'?'Spento':'Stato ignoto';
+document.getElementById('deum-sub').textContent=plug;
+document.getElementById('clima-pills').innerHTML=
+'<span class="pill'+(d.plugState==='ON'?' green':'')+'" title="Presa">⚡ '+(d.plugState==='ON'?'ON':'OFF')+'</span>'
++'<span class="pill'+(d.automation?' amber':'')+'" title="Automazione">↻ '+(d.automation?'ON':'OFF')+'</span>'
++'<span class="pill" title="Desiderato">◎ '+(d.desiredOn?'ON':'OFF')+'</span>';
+var ov=d.override||{};document.getElementById('deum-note').textContent=ov.paused?('Override manuale: '+ov.label+'. Le soglie non lo riaccendono.'):(d.automationStatus||'');var resume=document.getElementById('deum-resume');if(resume)resume.style.display=ov.paused?'':'none';document.querySelectorAll('[data-deum]').forEach(function(b){b.style.display=ov.paused?'none':''})}
+function renderLights(d){(d.lights||[]).forEach(function(l){lightOn[l.id]=!!(l.online&&l.state)});(d.lights||[]).forEach(function(l){var dl=dimLocal[l.id];if(dl&&l.online&&l.dimming===dl.value&&Date.now()>dl.until-4500)delete dimLocal[l.id]});var rooms={},order=[];
+(d.lights||[]).forEach(function(l){if(!rooms[l.room]){rooms[l.room]=[];order.push(l.room)}
+rooms[l.room].push(l)});
+if(dimDragging)return;
+document.getElementById('rooms').innerHTML=order.map(function(r){
+return '<div class="room" data-room="'+esc(r)+'"><div class="room-head"><h3>'+esc(r)+'</h3>'
++'<button data-cmd="'+esc(r.toLowerCase())+'|toggle">Stanza on/off</button></div>'
++'<div class="tiles">'+rooms[r].map(lightHtml).join('')+'</div></div>'}).join('')}
+function render(d){var errs=[];
+try{tickClock()}catch(e){errs.push('orologio')}
+try{renderClimate(d)}catch(e){errs.push('clima: '+e.message)}
+try{renderTv(d.tv||{})}catch(e){errs.push('TV: '+e.message)}
+try{renderDreame(d.dreame||{})}catch(e){errs.push('Dreame: '+e.message)}
+try{renderLights(d)}catch(e){errs.push('luci: '+e.message)}
+var age=d.readingMs?Math.round((Date.now()-d.readingMs)/1000):null;
+document.getElementById('status').textContent=
+'Sensore Govee H5075 via OnePlus, rete locale'
++(age!==null?' · ultima lettura '+age+'s fa':'')
++(d.service?'':' · servizio gateway fermo');
+var now=new Date();
+if(errs.length)setConn('Dati ricevuti ma sezione in errore: '+errs.join('; '),false);
+else setConn('Dati aggiornati '+now.toLocaleTimeString('it-IT')+' · pagina v'+PAGE_VERSION+' · app v'+(d.version||BACKEND_VERSION)+(d.apiVersion&&d.apiVersion!==API_VERSION?' · API diversa: aggiorna pagina o APK':'')+(d.update&&d.update.status?' · '+d.update.status:''),true)}
+var tvSig='';var tvAppSig='';
+function renderTv(tv){
+var st=document.getElementById('tv-status');
+var cur='';
+(tv.inputs||[]).forEach(function(i){if(i.id===tv.currentInput)cur=i.label});
+if(tv.currentInput==='LIVETV')cur='Live TV';
+st.textContent=!tv.paired?'Non abbinata':tv.online?('Accesa'+(cur?' · '+cur:'')):'Spenta o offline';
+document.getElementById('tv-vol').textContent=
+tv.online&&tv.volume>=0?(tv.muted?'Muto':tv.volume):'--';
+document.getElementById('tv-hint').textContent=!tv.paired
+?'Per spegnimento, volume, ingressi e app: abbina la TV dall\'app Govee Gateway sul OnePlus (sezione TV LG).'
+:((tv.status&&tv.status.indexOf('[')<0&&tv.status.indexOf('Exception')<0)?tv.status:'');
+var inputs=(tv.inputs&&tv.inputs.length)?tv.inputs:
+[{id:'HDMI_1',label:'HDMI 1'},{id:'HDMI_2',label:'HDMI 2'},
+{id:'HDMI_3',label:'HDMI 3'}];
+var all=inputs.concat([{id:'LIVETV',label:'Live TV'}]);
+var sig=JSON.stringify(all)+'|'+tv.currentInput+'|'+tv.online;
+if(sig!==tvSig){tvSig=sig;
+document.getElementById('tv-inputs').innerHTML=all.map(function(i){
+return '<button data-tv="tv_input" data-input="'+esc(i.id)+'"'
++(i.id===tv.currentInput?' class="sel"':'')+'>'+esc(i.label)+'</button>'}).join('')}
+var apps=tv.apps||[];var asig=JSON.stringify(apps)+'|'+tv.online;
+if(apps.length&&asig!==tvAppSig){tvAppSig=asig;
+document.getElementById('tv-apps').innerHTML=apps.map(function(a){
+var ini=(a.label||'?').trim().charAt(0).toUpperCase();
+return '<button class="app'+(a.current?' cur':'')+'" data-tvapp="'+esc(a.key)+'" data-label="'+esc(a.label)+'"'
++(a.found?'':' disabled')+' style="--appc:'+esc(a.color||'#555')+'"><span class="badge">'+esc(ini)+'</span>'+esc(a.label)
++(a.found?(a.current?'<small>in uso</small>':''):'<small>in attesa elenco TV</small>')+'</button>'}).join('')}}
+function renderDreame(dr){document.getElementById('dreame-name').textContent=dr.name||'Robot aspirapolvere';var parts=[];if(!dr.configured)parts.push(dr.status||'Non collegato');else{parts.push(dr.online?(dr.state||'Online'):(dr.status||'Non raggiungibile'));if(dr.battery>=0)parts.push('Batteria '+dr.battery+'%'+(dr.charging===1?' in carica':''));if(dr.suctionLabel)parts.push('Potenza '+dr.suctionLabel.toLowerCase());if(dr.cleaningModeLabel)parts.push(dr.cleaningModeLabel);if(dr.errorCode)parts.push('Errore '+dr.errorCode)}document.getElementById('dreame-status').textContent=parts.join(' · ');document.querySelectorAll('[data-suction]').forEach(function(b){b.classList.toggle('sel',parseInt(b.dataset.suction)===dr.suction)});document.querySelectorAll('[data-dreame-set]').forEach(function(b){var p=b.dataset.dreameSet.split('|');var cur=p[0]==='dreame_mode'?dr.cleaningMode:p[0]==='dreame_water'?dr.water:dr.childLock;b.classList.toggle('sel',parseInt(p[1])===cur)});var cons=dr.consumables||{};var cl=[];function consLine(label,v){if(v>=0&&v!=null)cl.push(label+' '+v+'%')}consLine('Spazzola principale',cons.mainBrush);consLine('Spazzola laterale',cons.sideBrush);consLine('Filtro',cons.filter);consLine('Sensori',cons.sensor);consLine('Panni lavaggio',cons.mopPad);consLine('Detergente',cons.detergent);var extra=[];if(dr.cleanTime>=0)extra.push('Ultima pulizia '+dr.cleanTime+' min');if(dr.cleanArea>=0)extra.push(dr.cleanArea+' m2');if(dr.baseStatus>=0)extra.push('Stato base '+dr.baseStatus);document.getElementById('dreame-consumables').textContent=(cl.length?'Consumabili: '+cl.join(' · '):'Consumabili non riportati dal robot')+(extra.length?' — '+extra.join(' · '):'');document.getElementById('dreame-set-status').textContent=parts.join(' · ')}
+function tickClock(){var now=new Date();
+document.getElementById('clock').textContent=now.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+document.getElementById('date').textContent=now.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}
+tickClock();setInterval(tickClock,1000);
+var pollBusy=false;
+function poll(){if(pollBusy)return;pollBusy=true;
+api('/api/state',null,2500).then(render).then(function(){pollBusy=false;setTimeout(poll,2000)})
+.catch(function(e){pollBusy=false;
+setConn('Errore dati: '+(e&&e.message?e.message:e)+' · riprovo...',false);
+document.getElementById('status').textContent='OnePlus non raggiungibile: riprovo...';
+setTimeout(poll,3000)})}
+poll();
+</script></body></html>
